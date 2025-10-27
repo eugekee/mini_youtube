@@ -1,0 +1,44 @@
+{% extends 'videos/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="form-card">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-upload me-2"></i>Загрузить видео
+            </h2>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Название видео</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Описание</label>
+                    <textarea name="description" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Видео файл</label>
+                    <input type="file" name="video_file" class="form-control" accept="video/*" required>
+                    <div class="form-text">Поддерживаются MP4, AVI, MOV файлы</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Превью (необязательно)</label>
+                    <input type="file" name="thumbnail" class="form-control" accept="image/*">
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload me-2"></i>Загрузить видео
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

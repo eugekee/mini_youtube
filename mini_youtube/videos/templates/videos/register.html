@@ -1,0 +1,57 @@
+{% extends 'videos/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="form-card">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-user-plus me-2"></i>Регистрация
+            </h2>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label class="form-label">Имя пользователя</label>
+                    <input type="text" name="username" class="form-control" required>
+                    <div class="form-text">Только буквы, цифры и @/./+/-/_.</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Пароль</label>
+                    <input type="password" name="password1" class="form-control" required>
+                    <div class="form-text">
+                        Пароль должен содержать как минимум 8 символов и не быть слишком простым.
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Подтверждение пароля</label>
+                    <input type="password" name="password2" class="form-control" required>
+                    <div class="form-text">Введите тот же пароль для подтверждения.</div>
+                </div>
+                
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                            {{ error }}<br>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Зарегистрироваться
+                    </button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-3">
+                <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войдите</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
